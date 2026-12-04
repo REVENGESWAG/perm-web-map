@@ -26,8 +26,21 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 .map-frame { position: absolute; inset: 0; z-index: 0; }
 #map { background: #e0ece8; }
 #map.is-measuring { cursor: crosshair; }
-.river-credit text { fill: #286987; stroke: #abd2de; stroke-width: .11em; paint-order: stroke; stroke-linejoin: round; font-family: system-ui, sans-serif; font-weight: 650; }
-#map[data-basemap="imagery"] .river-credit text { fill: #a6dfef; stroke: #1d485d; }
+.river-credit text {
+  fill: #659caf;
+  stroke: #467e95;
+  stroke-width: .065em;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  filter: drop-shadow(0 -.055em 0 #e1f4f8) drop-shadow(0 .075em .04em #34648370);
+}
+#map[data-basemap="imagery"] .river-credit text {
+  fill: #abdce8;
+  stroke: #456f7c;
+  filter: drop-shadow(0 -.055em 0 #d9f4f8) drop-shadow(0 .075em .04em #112f40a6);
+}
 
 .dock, .drawer, .map-actions { position: absolute; background: var(--paper); box-shadow: var(--shadow); z-index: 1; }
 .dock, .drawer { left: var(--edge); width: min(var(--dock-width), calc(100% - 2 * var(--edge))); border-radius: 17px; }

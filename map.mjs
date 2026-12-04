@@ -370,8 +370,8 @@ function addRiverCredit(L, map) {
   svg.setAttribute('aria-label', 'Вайбкодил Моисеенко Илья)');
   svg.classList.add('river-credit');
   svg.innerHTML = `
-    <defs><path id="kama-credit-path" d="M15 134 Q48 112 87 121 C124 127 149 137 184 133 S244 126 289 119 S362 107 399 86 Q440 62 470 9"/></defs>
-    <text text-anchor="middle" dy=".3em"><textPath href="#kama-credit-path" startOffset="61%">Вайбкодил Моисеенко Илья)</textPath></text>`;
+    <defs><path id="kama-credit-path" d="M15 140 Q48 118 87 127 C124 133 149 142 184 138 S244 134 289 129 S362 115 399 90 Q440 64 470 14"/></defs>
+    <text text-anchor="middle" dy=".34em"><textPath href="#kama-credit-path" startOffset="61%">Вайбкодил Моисеенко Илья)</textPath></text>`;
   // The viewBox and bounds are matched in Web Mercator at zoom 11.
   const bounds = L.latLngBounds([58.00991667, 55.98976135], [58.06443997, 56.33308411]);
   const label = L.svgOverlay(svg, bounds);
