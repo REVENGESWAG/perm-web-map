@@ -1,6 +1,6 @@
 # Карта Перми и бассейна Камы
 
-Карта работает на [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) и опубликована на [GitHub Pages](https://revengeswag.github.io/perm-web-map/). Для неё достаточно статических файлов. Готовая библиотека и её фоновый обработчик лежат в `vendor/` и загружаются с того же сайта.
+Карта работает на [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) и опубликована на [GitHub Pages](https://revengeswag.github.io/perm-web-map/). Для неё достаточно статических файлов. Готовая браузерная сборка MapLibre 5.24.0 лежит в `vendor/` и содержит фоновый обработчик.
 
 ## Что объяснить на защите
 

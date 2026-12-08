@@ -25,10 +25,7 @@ const loadingTimeout = window.setTimeout(() => {
 }, 12000);
 
 try {
-  const library = await import('./vendor/maplibre-6.21.0/maplibre-gl.mjs');
-  // Start the background worker from the same origin as the map page.
-  library.setWorkerUrl(new URL('./vendor/maplibre-6.21.0/maplibre-gl-worker.mjs', import.meta.url).href);
-  initializeMap(library);
+  initializeMap(window.maplibregl);
 } catch (error) {
   window.clearTimeout(loadingTimeout);
   console.error(error);
@@ -266,7 +263,8 @@ function initializeMap({ Map, LngLat, Marker, Popup, ScaleControl }) {
       locate.disabled = false;
       const point = new LngLat(coords.longitude, coords.latitude);
       map.getSource('location')?.setData(feature('Point', point.toArray()));
-      map.fitBounds(point.toBounds(Math.max(100, coords.accuracy)), { padding: 40, maxZoom: 15 });
+      const zoom = Math.max(1, 15 - Math.log2(Math.max(100, coords.accuracy) / 100));
+      map.easeTo({ center: point, zoom });
       flash('Ваше местоположение отмечено на карте.');
     }, ({ code }) => {
       locate.disabled = false;
