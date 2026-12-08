@@ -18,10 +18,19 @@ const instructions = {
   coordinate: 'Укажите точку на карте, чтобы получить её координаты WGS 84.',
 };
 
+const loadingTimeout = window.setTimeout(() => {
+  if (!mapNotice.hidden && mapNotice.textContent === 'Загрузка карты…') {
+    mapNotice.textContent = 'Карта загружается дольше обычного. Попробуйте сменить подложку в панели «Слои».';
+  }
+}, 12000);
+
 try {
-  const library = await import('https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs');
+  const library = await import('./vendor/maplibre-6.21.0/maplibre-gl.mjs');
+  // Start the background worker from the same origin as the map page.
+  library.setWorkerUrl(new URL('./vendor/maplibre-6.21.0/maplibre-gl-worker.mjs', import.meta.url).href);
   initializeMap(library);
 } catch (error) {
+  window.clearTimeout(loadingTimeout);
   console.error(error);
   mapNotice.textContent = 'Карта не загрузилась. Проверьте подключение и поддержку WebGL.';
 }
@@ -84,7 +93,10 @@ function initializeMap({ Map, LngLat, Marker, Popup, ScaleControl }) {
   map.on('sourcedata', (event) => {
     if (event.sourceId === basemapName && event.sourceDataType === 'content') mapNotice.hidden = true;
   });
-  map.once('idle', () => { mapNotice.hidden = true; });
+  map.once('idle', () => {
+    window.clearTimeout(loadingTimeout);
+    mapNotice.hidden = true;
+  });
   map.on('error', (event) => {
     if (event.sourceId === basemapName) {
       mapNotice.textContent = 'Не удалось загрузить часть подложки.';
