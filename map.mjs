@@ -1,5 +1,5 @@
 import { lineLength, polygonArea } from './geometry.mjs';
-import { basinBounds, collection, createStyle, feature, homeBounds, layerGroups, thematicLayerIds } from './map-style.mjs';
+import { basinBounds, collection, createStyle, feature, homeBounds, layerGroups, thematicLayerIds } from './map-style.mjs?v=2';
 
 const element = (id) => document.getElementById(id);
 const hint = element('hint');
@@ -95,11 +95,14 @@ function initializeMap({ Map, LngLat, Marker, Popup, ScaleControl }) {
     mapNotice.hidden = true;
   });
   map.on('error', (event) => {
+    console.error(event.error);
     if (event.sourceId === basemapName) {
       mapNotice.textContent = 'Не удалось загрузить часть подложки.';
       mapNotice.hidden = false;
     } else if (event.sourceId in layerGroups) {
       flash('Не удалось загрузить тематический слой.');
+    } else if (!mapNotice.hidden && !event.sourceId) {
+      mapNotice.textContent = 'Не удалось загрузить карту. Обновите страницу.';
     }
   });
 

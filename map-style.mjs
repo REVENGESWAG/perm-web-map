@@ -8,9 +8,9 @@ export const collection = (features = []) => ({ type: 'FeatureCollection', featu
 const osm = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const esri = '<a href="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer">Esri</a>, Vantor, Earthstar Geographics, GIS User Community';
 const assignment = 'Тематические слои: web_mapping_1, ПГНИУ';
-const geojson = (data, attribution) => ({ type: 'geojson', data, attribution });
+const geojson = (data, attribution) => ({ type: 'geojson', data, ...(attribution ? { attribution } : {}) });
 const raster = (url, maxzoom, attribution) => ({ type: 'raster', tiles: [url], tileSize: 256, maxzoom, attribution });
-const styleLayer = (id, type, source, paint, filter) => ({ id, type, source, paint, filter });
+const styleLayer = (id, type, source, paint, filter) => ({ id, type, source, paint, ...(filter ? { filter } : {}) });
 const overviewOpacity = (opacity) => ['interpolate', ['linear'], ['zoom'], 6, opacity, 11, opacity * .4];
 const [sw, ne] = homeBounds;
 const homeRing = [sw, [ne[0], sw[1]], ne, [sw[0], ne[1]], sw];
