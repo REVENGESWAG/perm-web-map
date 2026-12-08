@@ -6,11 +6,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Интерактивная карта Перми с измерением расстояний, площадей и координат.">
   <title>Пермь — веб-карта</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-  <script defer src="https://unpkg.com/esri-leaflet@3.0.19/dist/esri-leaflet.js" crossorigin="anonymous"></script>
-  <script type="module" src="./map.mjs?v=5"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script type="module" src="./map.mjs?v=6"></script>
 </head>
 <body>
   <main class="workspace">
@@ -62,8 +60,17 @@
           <label class="layer"><input type="radio" name="basemap" value="osm" checked> <span>OpenStreetMap</span></label>
           <label class="layer"><input type="radio" name="basemap" value="imagery"> <span>Спутник Esri</span></label>
         </fieldset>
+        <fieldset class="basin-layers">
+          <legend>Бассейн Камы · работа 1</legend>
+          <label class="layer"><input id="basin" type="checkbox" checked><i class="swatch basin" aria-hidden="true"></i><span>Граница бассейна</span></label>
+          <label class="layer"><input id="rivers" type="checkbox" checked><i class="swatch rivers" aria-hidden="true"></i><span>Реки</span></label>
+          <label class="layer"><input id="water" type="checkbox" checked><i class="swatch water" aria-hidden="true"></i><span>Водоёмы</span></label>
+          <label class="layer"><input id="flood-points" type="checkbox"><i class="swatch flood-points" aria-hidden="true"></i><span>Пострадавшие от наводнений · точки</span></label>
+          <label class="layer"><input id="flood-areas" type="checkbox"><i class="swatch flood-areas" aria-hidden="true"></i><span>Пострадавшие от наводнений · контуры</span></label>
+          <button id="fit-basin" class="primary" type="button">Весь бассейн</button>
+        </fieldset>
         <fieldset>
-          <legend>Дополнительные слои</legend>
+          <legend>Служебные слои</legend>
           <label class="layer"><input id="home-extent" type="checkbox"> <span>Границы начального вида</span></label>
           <label class="layer"><input id="measurements" type="checkbox" checked> <span>Результат измерения</span></label>
         </fieldset>

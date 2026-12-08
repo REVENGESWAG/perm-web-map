@@ -25,7 +25,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 .map-frame, #map { width: 100%; height: 100%; }
 .map-frame { position: absolute; inset: 0; z-index: 0; }
 #map { background: #e0ece8; }
-#map.is-measuring { cursor: crosshair; }
+#map.is-measuring .maplibregl-canvas-container { cursor: crosshair; }
+.river-credit { position: absolute; top: 0; left: 0; pointer-events: none; }
 .river-credit text {
   fill: #659caf;
   stroke: #467e95;
@@ -60,6 +61,13 @@ h2 { margin: 0; font-size: 1.08rem; letter-spacing: -.025em; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 fieldset + fieldset { margin-top: 14px; }
 legend { padding: 0; margin-bottom: 5px; color: var(--muted); font-size: .875rem; font-weight: 600; }
+#fit-basin { margin-top: 8px; padding: 0 11px; }
+.swatch { width: 14px; height: 11px; flex: none; border-radius: 3px; }
+.swatch.basin { border: 2px solid #97471e; }
+.swatch.rivers { height: 3px; background: #1266af; }
+.swatch.water { background: #38a7cf; }
+.swatch.flood-points { width: 10px; height: 10px; margin-inline: 2px; border-radius: 50%; background: #bb4335; }
+.swatch.flood-areas { border: 1px solid #9b391e; background: #ed9b7c; }
 .layer { display: flex; align-items: center; gap: 9px; min-height: 37px; margin-top: 3px; padding: 5px 9px; border-radius: 8px; font-size: .9375rem; cursor: pointer; }
 .layer:hover, .layer:has(input:checked) { background: var(--mint); }
 .layer input { margin: 0; width: 17px; height: 17px; flex: none; accent-color: var(--green); }
@@ -88,8 +96,8 @@ legend { padding: 0; margin-bottom: 5px; color: var(--muted); font-size: .875rem
 .icon-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .map-notice, .map-feedback { position: absolute; left: 50%; transform: translateX(-50%); bottom: 32px; z-index: 2; width: max-content; max-width: calc(100% - 28px); margin: 0; padding: 8px 13px; border-radius: 10px; background: var(--paper); box-shadow: var(--shadow); font-size: .875rem; text-align: center; pointer-events: none; }
 .map-notice { bottom: 76px; }
-.leaflet-container .leaflet-control-attribution { font-size: .75rem; max-width: calc(100vw - 88px); line-height: 1.3; padding: 2px 6px; }
-.leaflet-container .leaflet-control-scale { margin: 0 0 7px 8px; }
+.maplibregl-ctrl-attrib { max-width: calc(100vw - 88px); }
+.pin-icon { width: 28px; height: 29px; cursor: pointer; }
 .map-pin { width: 22px; height: 22px; position: absolute; top: 2px; left: 3px; border: 2px solid white; border-radius: 50% 50% 50% 0; background: #d14a30; box-shadow: 0 2px 5px #192f2c80; transform: rotate(-45deg); }
 .map-pin::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }
 .pin-popup button { margin-top: 5px; }
